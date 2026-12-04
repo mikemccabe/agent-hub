@@ -2,7 +2,7 @@
 
 A starting point for a personal hub repo: the place where you start
 coding-agent sessions (Claude Code here) and where their context lives
-as plain files under git. A short `CLAUDE.md`, durable `docs/`, dated
+as plain files under git. A short `AGENTS.md`, durable `docs/`, dated
 `mds/`, and generated indexes.
 
 LLM interactions are ultimately personal: what one person finds useful,
@@ -79,14 +79,17 @@ have access to.
 
 ## What's here
 
-- **Short `CLAUDE.md`** -- it `@`-includes [docs/spec.md](docs/spec.md)
+- **Short `AGENTS.md`** -- the agent instructions, in the file most
+  coding agents read. `CLAUDE.md` is the one line `@AGENTS.md`, so
+  Claude Code loads the same file and there is nothing to keep in sync.
+  It `@`-includes [docs/spec.md](docs/spec.md)
   and [docs/index.md](docs/index.md), so every session starts from the
   overview and the doc list and follows pointers from there. Reference
-  lives in `docs/`, not in `CLAUDE.md`.
+  lives in `docs/`, not in `AGENTS.md`.
 
 - **Durable `docs/`** -- long-lived reference. Each doc's frontmatter
   carries `updated:`, bumped only for substantive changes. Docs
-  describe how things are; agent behavior stays in `CLAUDE.md`.
+  describe how things are; agent behavior stays in `AGENTS.md`.
 
 - **Dated `mds/`** -- `YYYY-MM-DD-name.md` working documents for
   planning, investigations, dead ends. Not authoritative: the date

@@ -5,7 +5,7 @@ summary: >-
   out of docs/, demoting a page, frontmatter summaries and the
   generated indexes, checking for prior mds, naming plan elements,
   citing mds, companion directories, supersession.
-updated: 2026-11-14
+updated: 2026-12-04
 ---
 
 # Markdown Documents
@@ -23,8 +23,8 @@ The two sample files show the shapes: [shop.md](shop.md), a page, and
 
 A session starts with very little and follows pointers to the rest:
 
-1. `CLAUDE.md`, with `docs/spec.md` and `docs/index.md`: loaded into
-   every session.
+1. `AGENTS.md` (through `CLAUDE.md` in Claude Code), with
+   `docs/spec.md` and `docs/index.md`: loaded into every session.
 2. A `docs/` page: read when its index entry says it is relevant.
 3. `mds/index.md`: searched for keywords, never read whole.
 4. A dated md: read when its summary matches.
@@ -99,7 +99,7 @@ factual corrections and structural rewrites; not for typo fixes, link
 tweaks or formatting-only changes.
 
 Content is agent-agnostic: describe how things are, not how agents
-should behave. Agent behavior belongs in `CLAUDE.md`.
+should behave. Agent behavior belongs in `AGENTS.md`.
 
 ### Keeping churn out of docs/
 

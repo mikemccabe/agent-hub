@@ -1,6 +1,6 @@
 ---
 summary: Repo overview -- what this hub is for and its layout. Start here.
-updated: 2026-11-06
+updated: 2026-12-04
 ---
 
 # agent-hub
@@ -13,7 +13,8 @@ projects or subjects: sessions start here, and their context lives in
 
 | Path | Contents |
 |------|----------|
-| `CLAUDE.md` | Agent instructions; `@`-includes this file and `docs/index.md` |
+| `AGENTS.md` | Agent instructions; `@`-includes this file and `docs/index.md` |
+| `CLAUDE.md` | `@AGENTS.md` only, so Claude Code reads the same instructions |
 | `docs/` | Durable reference, listed in [index.md](index.md) |
 | `mds/` | Dated working documents, listed in [../mds/index.md](../mds/index.md) |
 | `bin/md-index` | Generates both indexes from each doc's `summary:` frontmatter |
