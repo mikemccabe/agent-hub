@@ -5,7 +5,7 @@ summary: >-
   out of docs/, demoting a page, frontmatter summaries and the
   generated indexes, checking for prior mds, naming plan elements,
   citing mds, companion directories, supersession.
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # Markdown Documents
@@ -235,7 +235,10 @@ A dated doc may have a **companion directory** (a sidecar): a sibling
 directory with the doc's name minus `.md`, holding the files that go
 with it -- data, images, scripts, saved sources, generated pages. It
 sorts next to the doc, so the pair stays together, and the doc links
-into it by relative path.
+into it by relative path. Its files are not docs: they are not indexed
+and need no frontmatter. When it holds more than a couple of files, a
+`README.md` there says what each one is and how the generated ones
+are made.
 
 ### Naming plan elements
 

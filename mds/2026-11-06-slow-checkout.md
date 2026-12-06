@@ -1,8 +1,10 @@
 ---
 summary: >-
   Why the checkout page got slow: traced across the web, api and infra
-  repos to a smaller API connection pool. Open; next is to restore the
-  pool size on one instance and compare. A sample md.
+  repos to a smaller API connection pool, and confirmed by a
+  one-instance trial (pool-size-trial). Open until the pool size is
+  restored on every instance. A sample md.
+updated: 2026-11-10
 ---
 
 # 2026-11-06 Slow checkout page
@@ -33,4 +35,7 @@ by comparing request queue time before and after the change.
 
 ## Status
 
-Open. Next step: restore the old pool size on one instance and compare.
+Cause confirmed: with the old pool size back on one instance, its
+queue time fell to almost nothing
+([pool-size-trial](2026-11-10-pool-size-trial.md)). Open until the pool
+size is restored on every instance.

@@ -36,4 +36,5 @@ a session read them.
 Questions about the shop start in this hub, whether they touch one
 repo or all three, with a dated md when a finding is worth keeping.
 In flight:
-[slow-checkout](../mds/2026-11-06-slow-checkout.md).
+[slow-checkout](../mds/2026-11-06-slow-checkout.md) and its trial,
+[pool-size-trial](../mds/2026-11-10-pool-size-trial.md).

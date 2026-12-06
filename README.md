@@ -66,9 +66,13 @@ Then:
    as you correct the agent.
 3. Consider two Claude Code settings, once per machine: its own
    memory off and old transcripts kept ([Settings](#settings) below).
-4. Delete the two sample files, [docs/shop.md](docs/shop.md) and
+4. Delete the samples once you have your own, or keep them as format
+   references: [docs/shop.md](docs/shop.md),
    [mds/2026-11-06-slow-checkout.md](mds/2026-11-06-slow-checkout.md),
-   once you have your own, or keep them as format references.
+   and
+   [mds/2026-11-10-pool-size-trial.md](mds/2026-11-10-pool-size-trial.md)
+   with its companion directory
+   [mds/2026-11-10-pool-size-trial/](mds/2026-11-10-pool-size-trial/).
 
 A remote is optional; the clone path above works without one. If you
 keep one, make it private and your own: the record stays yours only if
@@ -125,7 +129,8 @@ the one you use.
 
 - **Dated `mds/`** -- `YYYY-MM-DD-name.md` working documents for
   planning, investigations, dead ends. Not authoritative: the date
-  prefix says they may be stale.
+  prefix says they may be stale. The files that go with one -- data,
+  scripts, images -- sit in a companion directory of the same name.
 
 - **Generated indexes** -- each doc's frontmatter `summary:` is its
   index entry; [docs/index.md](docs/index.md) and

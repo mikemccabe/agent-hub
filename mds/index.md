@@ -6,4 +6,5 @@ Dated working documents capture thinking at a point in time. **Do not assume any
 
 ## November 2026
 
-- [2026-11-06-slow-checkout.md](2026-11-06-slow-checkout.md) -- Why the checkout page got slow: traced across the web, api and infra repos to a smaller API connection pool. Open; next is to restore the pool size on one instance and compare. A sample md.
+- [2026-11-10-pool-size-trial.md](2026-11-10-pool-size-trial.md) -- One-instance trial of the old API connection pool size, following slow-checkout: with the pool back at its old size, request queue time at the evening peak fell to almost nothing against the instance left on the smaller pool, which confirms the cause of the slow checkout page. Next is to restore the pool size on every instance, in infra. Data, script, chart and the saved config change are in the companion directory. A sample md.
+- [2026-11-06-slow-checkout.md](2026-11-06-slow-checkout.md) -- Why the checkout page got slow: traced across the web, api and infra repos to a smaller API connection pool, and confirmed by a one-instance trial (pool-size-trial). Open until the pool size is restored on every instance. A sample md.

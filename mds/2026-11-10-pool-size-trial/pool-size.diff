@@ -1,0 +1,11 @@
+--- a/api/settings.yaml
++++ b/api/settings.yaml
+@@ -14,7 +14,7 @@ database:
+   host: db.internal
+   port: 5432
+   name: shop
+-  pool_size: 20
++  pool_size: 10
+   pool_timeout_s: 5
+ 
+ cache:
