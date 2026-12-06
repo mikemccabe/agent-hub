@@ -144,4 +144,5 @@ the one you use.
 - **Capabilities page** -- what a session can reach beyond the files
   (signed-in tools, connectors, other machines) is recorded in
   [docs/capabilities.md](docs/capabilities.md), which a session checks
-  before concluding something can't be done. It starts empty.
+  before concluding something can't be done. It starts with one
+  entry, for recalling what earlier sessions said.

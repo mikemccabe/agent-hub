@@ -1,6 +1,6 @@
 ---
 summary: The multi-repo hub pattern -- one repo where cross-repo sessions start, and the additionalDirectories setting that lets it read the other repos you work with.
-updated: 2026-11-11
+updated: 2026-12-06
 ---
 
 # The Multi-Repo Hub Pattern
@@ -37,7 +37,9 @@ Where they live does not matter. Each entry is a path -- absolute,
 covers everything under it.
 
 A session started in the hub can then read those paths. Edits still go
-through the usual permission flow. [shop.md](shop.md) is a sample page
+through the usual permission flow. The same list can hold
+`~/.claude/projects`, so that a session can search earlier sessions
+without asking ([capabilities.md](capabilities.md)). [shop.md](shop.md) is a sample page
 mapping such a set of repos.
 
 Docs and mds refer to the other repos by name (`api`, `infra`), not by

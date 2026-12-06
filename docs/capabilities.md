@@ -2,8 +2,9 @@
 summary: >-
   What a session can reach from here beyond the files in the repos
   (signed-in tools, connectors, accounts, other machines), as a table of
-  goals, each with the way in and the catch. Covers: nothing yet.
-updated: 2026-11-14
+  goals, each with the way in and the catch. Covers: what earlier
+  sessions said or decided.
+updated: 2026-12-06
 ---
 
 # Capabilities
@@ -66,3 +67,4 @@ so that the docs index, which every session loads, shows what is here.
 
 | Goal | The way in, and the catch | Detail |
 |------|---------------------------|--------|
+| **Recall what an earlier session said or decided** | Claude Code keeps each session as a JSONL file under `~/.claude/projects/`, in a folder named for the directory it started in. Search the files for a phrase, then read around the hits; the files are large. Only on the machine the session ran on, and outside the hub: reading there needs permission unless `~/.claude/projects` is listed in `.claude/settings.local.json` ([hub.md](hub.md)) | "Settings" in the [README](../README.md) |
