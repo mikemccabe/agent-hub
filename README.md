@@ -64,9 +64,8 @@ Then:
    are signed in to, connectors, other machines -- in
    [docs/capabilities.md](docs/capabilities.md). The page also grows
    as you correct the agent.
-3. Consider turning off the agent's own memory, so that findings land
-   in `mds/` where they are tracked ("Agent memory" in
-   [docs/dated-markdown.md](docs/dated-markdown.md)).
+3. Consider two Claude Code settings, once per machine: its own
+   memory off and old transcripts kept ([Settings](#settings) below).
 4. Delete the two sample files, [docs/shop.md](docs/shop.md) and
    [mds/2026-11-06-slow-checkout.md](mds/2026-11-06-slow-checkout.md),
    once you have your own, or keep them as format references.
@@ -76,6 +75,39 @@ keep one, make it private and your own: the record stays yours only if
 it lives somewhere you control, and
 [docs/capabilities.md](docs/capabilities.md) comes to list what you
 have access to.
+
+## Settings
+
+Two Claude Code settings are worth considering. Add them to
+`~/.claude/settings.json`, which applies to every project on the
+machine:
+
+```json
+{
+  "autoMemoryEnabled": false,
+  "cleanupPeriodDays": 9999
+}
+```
+
+- **Memory off.** Claude Code can keep notes of its own between
+  sessions (auto memory), in a directory outside the repo. A finding
+  kept there is unversioned, local to one machine and invisible to
+  anyone reading the repo, and it is one less reason to write the md.
+  With it off, what is worth keeping gets an md, what a session can
+  reach goes in [docs/capabilities.md](docs/capabilities.md), and the
+  indexes are the one place to look. To turn it off in the hub only,
+  put that key in `.claude/settings.local.json` instead.
+- **Transcripts kept.** Claude Code saves each session's transcript
+  under `~/.claude/projects/` and deletes the ones older than 30 days.
+  An md records what a session concluded; the transcript is the only
+  record of how it got there, and a deleted one cannot be brought
+  back. Keep this one in the user file, not in the hub: the cleanup
+  covers every project's transcripts, whichever project the session
+  starts in.
+
+Other agents keep memory and transcripts in their own places, and some
+also delete old transcripts. There is no shared convention, so check
+the one you use.
 
 ## What's here
 
