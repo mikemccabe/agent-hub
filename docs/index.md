@@ -6,6 +6,6 @@ Durable reference: how things are. Conventions in [dated-markdown.md](dated-mark
 
 - [capabilities.md](capabilities.md) -- What a session can reach from here beyond the files in the repos (signed-in tools, connectors, accounts, other machines), as a table of goals, each with the way in and the catch. Covers: what earlier sessions said or decided.
 - [dated-markdown.md](dated-markdown.md) -- Conventions for durable docs/ and dated mds/ -- progressive disclosure and layered detail, when to write an md or a docs/ page, keeping churn out of docs/, demoting a page, frontmatter summaries and the generated indexes, checking for prior mds, naming plan elements, citing mds, companion directories, supersession.
-- [hub.md](hub.md) -- The multi-repo hub pattern -- one repo where cross-repo sessions start, and the additionalDirectories setting that lets it read the other repos you work with.
+- [hub.md](hub.md) -- The multi-repo hub pattern -- one repo where cross-repo sessions start, the additionalDirectories setting that lets it read the other repos you work with, and what belongs in the hub instead of in those repos.
 - [shop.md](shop.md) -- The shop: the three repos behind the store (web, api, infra), what each is, and where to look for deploys, dashboards, owners and settings. A sample page.
 - [spec.md](spec.md) -- Repo overview -- what this hub is for and its layout. Start here.

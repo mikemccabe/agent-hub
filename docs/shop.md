@@ -3,7 +3,7 @@ summary: >-
   The shop: the three repos behind the store (web, api, infra),
   what each is, and where to look for deploys, dashboards, owners and
   settings. A sample page.
-updated: 2026-11-06
+updated: 2026-12-06
 ---
 
 # The shop
@@ -33,6 +33,7 @@ a session read them.
 
 ## Working on it
 
-Cross-repo questions start in this hub, with a dated md when a finding
-is worth keeping. In flight:
+Questions about the shop start in this hub, whether they touch one
+repo or all three, with a dated md when a finding is worth keeping.
+In flight:
 [slow-checkout](../mds/2026-11-06-slow-checkout.md).

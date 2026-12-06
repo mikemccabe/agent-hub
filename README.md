@@ -138,8 +138,8 @@ the one you use.
   follows lives in [docs/dated-markdown.md](docs/dated-markdown.md).
 
 - **Multi-repo hub** -- sessions for work that spans several repos
-  start here, with cross-repo notes kept in `mds/`. See
-  [docs/hub.md](docs/hub.md).
+  start here, and your notes about those repos are kept here, not in
+  them. See [docs/hub.md](docs/hub.md).
 
 - **Capabilities page** -- what a session can reach beyond the files
   (signed-in tools, connectors, other machines) is recorded in

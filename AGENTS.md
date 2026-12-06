@@ -50,6 +50,13 @@ Refer to the other repos by name (`api`), not by path on disk: where
 each one lives is per machine, set in `.claude/settings.local.json`
 ([docs/hub.md](docs/hub.md)).
 
+Notes about another repo go in this hub, even when they concern that
+repo alone ("What goes where" in [docs/hub.md](docs/hub.md)). Don't
+add `mds/`, `AGENTS.md`, `CLAUDE.md` or hub-style docs to a repo that
+lacks them. A change to another repo follows that repo's own
+conventions, and its commits, comments and docs don't cite this hub:
+its other readers can't open it.
+
 ## Capabilities
 
 Before saying something can't be done from here -- no access, no
