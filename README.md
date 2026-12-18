@@ -169,3 +169,13 @@ the one you use.
   [docs/capabilities.md](docs/capabilities.md), which a session checks
   before concluding something can't be done. It starts with one
   entry, for recalling what earlier sessions said.
+
+## Taking later changes
+
+Your copy has its own history and does not follow this repo. When
+something added here later is worth having, ask your agent to bring it
+in, for example: "Compare this hub with
+https://github.com/mikemccabe/agent-hub and bring in the reader page.
+Take the machinery and the conventions, not the samples, and keep what
+I've changed." Each commit message here says what its change does and
+why.
