@@ -189,7 +189,9 @@ commit that adds a doc or changes a summary carries the index update
 with it. The hook is enabled per clone with
 `git config core.hooksPath .githooks`; without it, run `bin/md-index`
 (or `python bin/md-index`) before committing. `bin/md-index --check` exits non-zero when an index
-is stale.
+is stale. Both directories are flat: a doc in a subfolder is left out
+of the index, and `bin/md-index` warns about it. An md's companion
+directory is the exception; its files are not docs.
 
 ### Keep the summary a pointer
 
