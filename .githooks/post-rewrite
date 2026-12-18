@@ -1,0 +1,3 @@
+#!/bin/sh
+# Refresh the data behind index.html after an amend or rebase, pull --rebase included.
+exec "$(dirname "$0")/refresh-page"

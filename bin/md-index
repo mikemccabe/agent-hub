@@ -7,10 +7,17 @@ as its link). docs/ is listed alphabetically; mds/ (date-prefixed files
 only) newest first, grouped by month. Output is deterministic, so a
 rerun changes nothing unless a summary or file changed.
 
+--page writes the data behind index.html, the reader page: .index/data.js
+holds every file git lists (tracked or untracked, not ignored), each doc
+with its frontmatter, and .index/stamp.js the build time, which the page
+polls to pick up a new build. Without index.html (the page removed),
+nothing is written.
+
 Usage:
-    bin/md-index            rewrite both indexes from the working tree
-    bin/md-index --staged   same, reading docs from the git index (pre-commit)
+    bin/md-index            rewrite both indexes from the working tree, then --page
+    bin/md-index --staged   same indexes, reading docs from the git index (pre-commit)
     bin/md-index --check    exit 1 if either index is stale, else 0
+    bin/md-index --page     write .index/data.js and .index/stamp.js only
 
 Run as `python bin/md-index ...` where `python3` is not on the PATH.
 
@@ -18,10 +25,12 @@ Only a small YAML subset is read (stdlib only, no PyYAML): top-level
 `key: value` lines, quoted values, and `>`/`>-`/`|` block scalars.
 """
 import calendar
+import json
 import os
 import re
 import subprocess
 import sys
+from datetime import datetime, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 DATE_RE = re.compile(r"^(\d{4})-(\d{2})-\d{2}-.*\.md$")
@@ -128,10 +137,72 @@ def render_mds(src):
     return "\n".join(lines) + "\n"
 
 
+def git(*args):
+    r = subprocess.run(["git", "-C", ROOT] + list(args), capture_output=True)
+    return r.stdout.decode("utf-8", "replace") if r.returncode == 0 else ""
+
+
+def write_atomic(path, content):
+    tmp = "%s.%d.tmp" % (path, os.getpid())
+    with open(tmp, "w", encoding="utf-8") as f:
+        f.write(content)
+    os.replace(tmp, path)
+
+
+def page_entry(path):
+    with open(os.path.join(ROOT, path), "rb") as f:
+        data = f.read()
+    if not path.endswith(".md"):
+        entry = {"path": path, "size": len(data)}
+        if len(data) <= 16384 and b"\0" not in data:
+            try:
+                entry["text"] = data.decode("utf-8")
+            except UnicodeDecodeError:
+                pass
+        return "files", entry
+    text = data.decode("utf-8", "replace")
+    lines = text.split("\n")
+    if lines[0].strip() == "---":  # drop the frontmatter block
+        lines = lines[next((i for i in range(1, len(lines)) if lines[i].strip() == "---"), len(lines)) + 1:]
+    return "docs", {"path": path, "meta": frontmatter(text), "title": first_h1(text),
+                    "body": "\n".join(lines)}
+
+
+def write_page():
+    """Write .index/data.js (window.HUB), then .index/stamp.js (window.HUB_STAMP).
+    Return False, writing nothing, when the hub has no index.html."""
+    if not os.path.isfile(os.path.join(ROOT, "index.html")):
+        return False
+    out = {"docs": [], "files": []}
+    for p in sorted(set(git("ls-files", "-z", "-co", "--exclude-standard").split("\0"))):
+        if p and p != "index.html" and not p.startswith(".index/") and os.path.isfile(os.path.join(ROOT, p)):
+            kind, entry = page_entry(p)
+            out[kind].append(entry)
+    try:
+        with open(os.path.join(ROOT, "docs", "spec.md"), encoding="utf-8") as f:
+            name = first_h1(f.read())
+    except OSError:
+        name = ""
+    built = datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
+    dump = lambda v: json.dumps(v, ensure_ascii=False)  # noqa: E731
+    rows = {k: ",\n".join(dump(e) for e in v) for k, v in out.items()}  # one per line
+    os.makedirs(os.path.join(ROOT, ".index"), exist_ok=True)
+    write_atomic(os.path.join(ROOT, ".index", "data.js"), (
+        'window.HUB = {"name": %s, "built": %s, "commit": %s,\n"docs": [\n%s\n],\n"files": [\n%s\n]};\n'
+        % (dump(name or os.path.basename(ROOT)), dump(built),
+           dump(git("rev-parse", "--short", "HEAD").strip()), rows["docs"], rows["files"])))
+    write_atomic(os.path.join(ROOT, ".index", "stamp.js"), "window.HUB_STAMP = %s;\n" % dump(built))
+    return True
+
+
 def main(argv):
     mode = argv[1] if len(argv) > 1 else "--write"
     if mode in ("-h", "--help"):
         sys.stdout.write(__doc__)
+        return 0
+    if mode == "--page":
+        if not write_page():
+            sys.stderr.write("md-index: no index.html, so no page data written\n")
         return 0
     if mode not in ("--write", "--staged", "--check"):
         sys.stderr.write(f"md-index: unknown option {mode} (try -h)\n")
@@ -154,6 +225,8 @@ def main(argv):
         else:
             with open(path, "w", encoding="utf-8") as f:
                 f.write(content)
+    if mode == "--write":
+        write_page()
     return 1 if stale else 0
 
 

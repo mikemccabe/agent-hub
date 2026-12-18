@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src file:; style-src file: 'unsafe-inline'; img-src file: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hub</title>
+<link rel="stylesheet" href=".index/style.css">
+</head>
+<body>
+<!-- A reader for this repo's docs: open this file in a browser. Its data,
+     .index/data.js, is written by bin/md-index --page (run by the git hooks). -->
+<header id="hub-top">
+  <a id="hub-brand" href="#/">Hub</a>
+  <input id="hub-q" type="search" placeholder="Search  /" aria-label="Search" autocomplete="off" spellcheck="false">
+</header>
+<div id="hub-layout">
+  <nav id="hub-side" aria-label="Docs by project"></nav>
+  <main id="hub-main"></main>
+</div>
+<div id="hub-note" role="status"></div>
+<script src=".index/markdown-it.min.js"></script>
+<script src=".index/app.js"></script>
+</body>
+</html>

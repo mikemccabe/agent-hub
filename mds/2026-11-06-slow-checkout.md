@@ -5,6 +5,8 @@ summary: >-
   one-instance trial (pool-size-trial). Open until the pool size is
   restored on every instance. A sample md.
 updated: 2026-11-10
+project: shop
+status: ongoing
 ---
 
 # 2026-11-06 Slow checkout page

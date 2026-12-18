@@ -3,7 +3,7 @@
 A starting point for a personal hub repo: the place where you start
 coding-agent sessions (Claude Code here) and where their context lives
 as plain files under git. A short `AGENTS.md`, durable `docs/`, dated
-`mds/`, and generated indexes.
+`mds/`, generated indexes, and a page to read them in a browser.
 
 LLM interactions are ultimately personal: what one person finds useful,
 another finds noise. Many context-management tools ship each week; the
@@ -42,14 +42,16 @@ rm -rf .git && git init
 git add -A && git commit -m "Start from agent-hub"
 ```
 
-Either way, enable the hooks that keep the indexes current:
+Either way, enable the hooks that keep the indexes and the reader page
+current, and build the page's data once:
 
 ```sh
 git config core.hooksPath .githooks
+bin/md-index
 ```
 
 Hooks are per clone, so repeat that on any other machine you clone your
-hub to. The pre-commit hook needs Python 3, found as `python3` or
+hub to. The hooks need Python 3, found as `python3` or
 `python` on your PATH; nothing beyond the standard library. On a Mac,
 git and `python3` both come with the Xcode Command Line Tools:
 `xcode-select --install`.
@@ -73,6 +75,10 @@ Then:
    [mds/2026-11-10-pool-size-trial.md](mds/2026-11-10-pool-size-trial.md)
    with its companion directory
    [mds/2026-11-10-pool-size-trial/](mds/2026-11-10-pool-size-trial/).
+5. Once you have docs and mds of your own, group them into projects:
+   ask the agent to look over them, propose a few projects (some docs
+   can be a project's entry page), then go through the tagging with
+   you. Open `index.html` to see the result.
 
 A remote is optional; the clone path above works without one. If you
 keep one, make it private and your own: the record stays yours only if
@@ -137,6 +143,18 @@ the one you use.
   [mds/index.md](mds/index.md) are built from those by
   `bin/md-index`, run by the git pre-commit hook. Convention:
   [docs/dated-markdown.md](docs/dated-markdown.md).
+
+- **Reader page** -- `index.html`, opened in a browser straight from
+  disk, no server: the docs and mds grouped by project, ongoing work
+  first, each doc rendered with its links and backlinks, and search.
+  Projects are a frontmatter key, `project:`, and a project's entry
+  page is the doc named after it
+  ([docs/dated-markdown.md](docs/dated-markdown.md)). Browsers don't
+  let a page read files from disk, so `bin/md-index --page` writes the
+  docs into a script in `.index/`; the git hooks and a Claude Code
+  hook in `.claude/settings.json` rerun it, and an open page picks up
+  the change within seconds. The page is optional: to go without it,
+  delete `index.html` and `.index/`, and the hooks skip it.
 
 - **`/md` skill** -- "make an md" or `/md` creates a dated working
   document and commits it. The skill is a few lines; the convention it

@@ -2,10 +2,10 @@
 summary: >-
   Conventions for durable docs/ and dated mds/ -- progressive disclosure
   and layered detail, when to write an md or a docs/ page, keeping churn
-  out of docs/, demoting a page, frontmatter summaries and the
-  generated indexes, checking for prior mds, naming plan elements,
+  out of docs/, demoting a page, frontmatter summaries, projects and
+  ongoing status, the generated indexes and the reader page, checking for prior mds, naming plan elements,
   citing mds, companion directories, supersession.
-updated: 2026-12-06
+updated: 2026-12-18
 ---
 
 # Markdown Documents
@@ -161,8 +161,22 @@ summary: >-
 
 A `docs/` page also carries `updated:` (see [docs/](#docs)); an md may,
 when it is substantively revised after its date. Optional keys:
-`status: superseded` and `superseded-by: <file>` (see
-[Supersession](#supersession)). Derivable facts are not fields: no
+
+- `project: <name>` puts the doc in a project, named in short
+  kebab-case; a doc in several lists them with commas
+  (`project: api, web`). A project's entry page, if it has one, is the
+  `docs/` page named after it (`docs/shop.md` for `shop`): what the
+  project is and where its work stands.
+- `status: ongoing` marks an md whose work is still open. Remove it
+  when the work ends.
+- `status: superseded` and `superseded-by: <file>` (see
+  [Supersession](#supersession)).
+
+`index.html`, the reader page, groups the docs by project, each group
+headed by its entry page and its ongoing mds first; docs with no
+project are listed under General.
+
+Derivable facts are not fields: no
 `title:` (the H1 has it) and no `date:` on an md (the filename has it).
 
 Use a block scalar (`>-`) for any summary longer than a line or

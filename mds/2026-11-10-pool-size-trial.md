@@ -7,6 +7,7 @@ summary: >-
   page. Next is to restore the pool size on every instance, in infra.
   Data, script, chart and the saved config change are in the companion
   directory. A sample md.
+project: shop
 ---
 
 # 2026-11-10 Pool size trial

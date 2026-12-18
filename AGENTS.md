@@ -14,6 +14,14 @@ does neither. Never edit `docs/index.md` or `mds/index.md` by hand: the
 pre-commit hook regenerates them, and `bin/md-index` does the same when
 the hook is not enabled.
 
+Give a doc `project:` when it belongs to a project, and an md
+`status: ongoing` while its work is open (both in
+[docs/dated-markdown.md](docs/dated-markdown.md)). Reuse an existing
+project name before making a new one;
+`grep -h '^project:' docs/*.md mds/*.md | sort | uniq -c` lists them. "The index" or "the
+table of contents" means `index.html`, the reader page: open it in the
+user's browser.
+
 ## Suggesting an md
 
 When a chat reaches a meaningful conclusion -- a finding, a decision, a

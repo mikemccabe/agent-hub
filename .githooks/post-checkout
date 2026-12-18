@@ -1,0 +1,3 @@
+#!/bin/sh
+# Refresh the data behind index.html after a checkout or branch switch.
+exec "$(dirname "$0")/refresh-page"

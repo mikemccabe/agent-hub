@@ -6,4 +6,5 @@ root=$(git rev-parse --show-toplevel) || exit 0
 for f in docs/index.md mds/index.md; do
   git diff --quiet HEAD -- "$root/$f" && git add -- "$root/$f"
 done
+"$(dirname "$0")/refresh-page"
 exit 0

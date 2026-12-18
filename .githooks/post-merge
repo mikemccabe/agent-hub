@@ -1,0 +1,3 @@
+#!/bin/sh
+# Refresh the data behind index.html after a merge or pull.
+exec "$(dirname "$0")/refresh-page"

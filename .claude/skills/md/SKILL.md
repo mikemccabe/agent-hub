@@ -9,7 +9,8 @@ Create a dated working document, following docs/dated-markdown.md:
    already is this deliverable, revise its summary or supersede it
    instead of creating a new file.
 2. Write `mds/YYYY-MM-DD-<name>.md`, dated today, with a `summary:`
-   frontmatter block. Files that go with it go in its companion
+   frontmatter block, `project:` when it belongs to a project and
+   `status: ongoing` while its work is open. Files that go with it go in its companion
    directory, `mds/YYYY-MM-DD-<name>/`.
 3. Commit it in the same step, by pathspec, together with the changes it
    documents: `git add <new files> && git commit -m ... -- <paths>`.
